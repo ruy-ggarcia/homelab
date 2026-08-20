@@ -1,0 +1,7 @@
+# acpid rule that routes ACPI lid events to the screen management handler.
+#
+# The wildcard accommodates the lid event names emitted by different
+# firmware. The handler reads the lid state from the kernel rather than
+# from the event string, so the broad match is safe.
+event=button/lid.*
+action=/usr/local/lib/homelab-power-management/screen-management.sh

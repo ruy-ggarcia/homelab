@@ -1,0 +1,32 @@
+[Unit]
+Description=Homelab session-aware power profile manager
+Documentation=file:///usr/local/lib/homelab-power-management/profile-management.sh
+Wants=power-profiles-daemon.service
+# power-profiles-daemon is intentionally absent from After=. It ships with
+# After=multi-user.target, and systemd orders a target after the units that
+# want it, so ordering behind it forms the cycle
+# "this unit -> power-profiles-daemon -> multi-user.target -> this unit".
+# systemd resolves that cycle by dropping this unit's start job at boot.
+# The ordering is unnecessary: power-profiles-daemon is Type=dbus and
+# activates on demand, and profile-management.sh retries on its next
+# reconcile pass if the profile cannot be set.
+After=systemd-logind.service dbus.service
+
+[Service]
+Type=exec
+ExecStart=/usr/local/lib/homelab-power-management/profile-management.sh
+Restart=always
+RestartSec=5
+
+# Hardening. The daemon needs D-Bus and nothing else.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

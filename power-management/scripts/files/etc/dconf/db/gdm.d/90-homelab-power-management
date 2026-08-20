@@ -1,0 +1,10 @@
+# Disables GNOME idle-suspend for the GDM greeter.
+#
+# The greeter runs its own gnome-settings-daemon instance, which suspends
+# the host after an idle timeout while no user is logged in. Its settings
+# come from the 'gdm' database, so the user-session keys do not cover it.
+[org/gnome/settings-daemon/plugins/power]
+sleep-inactive-ac-type='nothing'
+sleep-inactive-battery-type='nothing'
+sleep-inactive-ac-timeout=0
+sleep-inactive-battery-timeout=0
